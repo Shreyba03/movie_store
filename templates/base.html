@@ -18,12 +18,26 @@
       | <a href="{% url 'movie_list' %}">Store</a>
       | <a href="{% url 'view_cart' %}">Cart</a>
       | <a href="{% url 'view_orders' %}">My Orders</a>
-      | <a href="{% url 'subscription' %}">My Subscription</a> 
+      | <a href="{% url 'subscription' %}">My Subscription</a>
+      | <a href="{% url 'petition_list' %}">Petitions</a>
     {% else %}
       <a href="{% url 'login' %}">Login</a> |
       <a href="{% url 'register' %}">Sign up</a>
     {% endif %}
   </nav>
+
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+        <li 
+          {% if message.tags %} class="{{ message.tags }}" {% endif %}
+          style="color:red; font-weight:bold;"
+        >
+          {{ message }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
 
   <!-- Container wraps all page-specific content -->
   <div class="container">

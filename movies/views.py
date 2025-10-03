@@ -1,8 +1,8 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from .models import Movie, Review, Order, CartItem, OrderItem
+from .models import Movie, Review, Order, CartItem, OrderItem, Petition, PetitionVote
 from django.contrib import messages
 from django.contrib.auth import login, authenticate
-from .forms import SignUpForm
+from .forms import SignUpForm, PetitionForm
 from django.db.models import Q
 from django.contrib.auth.decorators import login_required
 from django.db.models import Sum, F, DecimalField, ExpressionWrapper
@@ -142,3 +142,34 @@ def subscription_view(request):
         "total_spent": total_spent,
         "level": level
     })
+
+@login_required
+def petition_list(request):
+    petitions = Petition.objects.all().order_by("-created_at")
+    return render(request, "movies/petition_list.html", {"petitions": petitions})
+
+
+@login_required
+def petition_create(request):
+    if request.method == "POST":
+        form = PetitionForm(request.POST)
+        if form.is_valid():
+            petition = form.save(commit=False)
+            petition.created_by = request.user
+            petition.save()
+            return redirect("petition_list")
+    else:
+        form = PetitionForm()
+    return render(request, "movies/petition_form.html", {"form": form})
+
+
+@login_required
+def petition_vote(request, petition_id):
+    petition = get_object_or_404(Petition, id=petition_id)
+    # Check if the user has already voted
+    vote, created = PetitionVote.objects.get_or_create(petition=petition, user=request.user)
+    if not created:
+        messages.warning(request, "⚠️ You have already voted for this petition.")
+    else:
+        messages.success(request, "✅ Your vote has been recorded!")
+    return redirect("petition_list")

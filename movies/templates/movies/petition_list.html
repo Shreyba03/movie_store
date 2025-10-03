@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Movie Petitions</h1>
+<a href="{% url 'petition_create' %}">Create a Petition</a>
+
+<ul>
+  {% for petition in petitions %}
+    <li>
+      <strong>{{ petition.title }}</strong> by {{ petition.created_by.username }} <br>
+      {{ petition.description }} <br>
+      Votes: {{ petition.total_votes }}
+      <a href="{% url 'petition_vote' petition.id %}">Vote</a>
+    </li>
+  {% empty %}
+    <li>No petitions yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

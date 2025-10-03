@@ -27,4 +27,9 @@ urlpatterns = [
     path("review/<int:review_id>/edit/", views.review_edit, name="review_edit"),
     path("review/<int:review_id>/delete/", views.review_delete, name="review_delete"),
     path("subscription/", views.subscription_view, name="subscription"),
+
+    #petetions URLs
+    path("petitions/", views.petition_list, name="petition_list"),
+    path("petitions/new/", views.petition_create, name="petition_create"),
+    path("petitions/<int:petition_id>/vote/", views.petition_vote, name="petition_vote"),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
